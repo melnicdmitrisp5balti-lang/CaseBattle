@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const rateLimit = require('express-rate-limit');
 const { initDb } = require('./database/db');
 
 const app = express();
@@ -11,10 +12,14 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Rate limiting
+const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 30, standardHeaders: true, legacyHeaders: false });
+const apiLimiter = rateLimit({ windowMs: 60 * 1000, max: 120, standardHeaders: true, legacyHeaders: false });
+
 // Routes
-app.use('/api/auth', require('./routes/auth'));
-app.use('/api/cases', require('./routes/cases'));
-app.use('/api/user', require('./routes/user'));
+app.use('/api/auth', authLimiter, require('./routes/auth'));
+app.use('/api/cases', apiLimiter, require('./routes/cases'));
+app.use('/api/user', apiLimiter, require('./routes/user'));
 
 // Fallback
 app.get('*', (req, res) => {

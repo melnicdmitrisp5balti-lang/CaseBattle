@@ -5,8 +5,7 @@ const jwt = require('jsonwebtoken');
 const { v4: uuidv4 } = require('uuid');
 const { getDb } = require('../database/db');
 const authMiddleware = require('../middleware/auth');
-
-const JWT_SECRET = 'casebattle_secret_2024';
+const { JWT_SECRET } = require('../config');
 
 // POST /api/auth/register
 router.post('/register', (req, res) => {
