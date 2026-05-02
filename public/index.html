@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Battle - Открывай кейсы</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">⚔️ CASE BATTLE</a>
+      <div class="nav-links">
+        <a href="/" class="nav-link active">Главная</a>
+        <a href="/profile.html" class="nav-link" id="nav-profile" style="display:none">Профиль</a>
+        <a href="/profile.html" class="nav-link deposit-btn" id="nav-deposit" style="display:none">💰 Пополнить</a>
+      </div>
+      <div class="nav-user" id="nav-user">
+        <div class="user-balance" id="user-balance" style="display:none">
+          <span class="balance-icon">💎</span>
+          <span id="balance-amount">0</span>₽
+        </div>
+        <span class="username" id="username-display" style="display:none"></span>
+        <a href="/login.html" class="btn btn-outline" id="btn-login">Войти</a>
+        <a href="/register.html" class="btn btn-primary" id="btn-register">Регистрация</a>
+        <button class="btn btn-outline" id="btn-logout" style="display:none" onclick="logout()">Выйти</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Открывай <span class="gold-text">кейсы</span></h1>
+      <p class="hero-subtitle">Тысячи предметов ждут тебя. Испытай удачу!</p>
+      <div class="hero-stats">
+        <div class="stat-item"><span class="stat-number">10,000+</span><span class="stat-label">Игроков</span></div>
+        <div class="stat-item"><span class="stat-number">50,000+</span><span class="stat-label">Открытий</span></div>
+        <div class="stat-item"><span class="stat-number">100+</span><span class="stat-label">Предметов</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cases-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Каталог кейсов</h2>
+      </div>
+      <div class="category-tabs" id="category-tabs">
+        <button class="tab-btn active" data-category="Все">Все</button>
+        <button class="tab-btn" data-category="Серийные">Серийные</button>
+        <button class="tab-btn" data-category="Имидж">Имидж</button>
+        <button class="tab-btn" data-category="Фирменные">Фирменные</button>
+        <button class="tab-btn" data-category="Ножевые">Ножевые</button>
+        <button class="tab-btn" data-category="Спортивные">Спортивные</button>
+      </div>
+      <div class="cases-grid" id="cases-grid">
+        <div class="loading">Загрузка кейсов...</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">⚔️ CASE BATTLE</div>
+        <p class="footer-text">© 2024 Case Battle. Все права защищены.</p>
+        <p class="footer-disclaimer">Сайт предназначен для развлечения. 18+</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

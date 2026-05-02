@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Войти - Case Battle</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">⚔️ CASE BATTLE</a>
+    </div>
+  </nav>
+
+  <div class="auth-container">
+    <div class="auth-card">
+      <h2 class="auth-title">Вход в аккаунт</h2>
+      <div class="auth-error" id="auth-error" style="display:none"></div>
+      <form id="login-form" class="auth-form">
+        <div class="form-group">
+          <label class="form-label">Email или имя пользователя</label>
+          <input type="text" id="email" class="form-input" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Пароль</label>
+          <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Войти</button>
+      </form>
+      <p class="auth-switch">Нет аккаунта? <a href="/register.html">Зарегистрироваться</a></p>
+    </div>
+  </div>
+
+  <script src="/js/auth.js"></script>
+</body>
+</html>

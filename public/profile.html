@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль - Case Battle</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">⚔️ CASE BATTLE</a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Главная</a>
+        <a href="/profile.html" class="nav-link active">Профиль</a>
+      </div>
+      <div class="nav-user" id="nav-user">
+        <div class="user-balance" id="user-balance">
+          <span class="balance-icon">💎</span>
+          <span id="balance-amount">0</span>₽
+        </div>
+        <span class="username" id="username-display"></span>
+        <button class="btn btn-outline" onclick="logout()">Выйти</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container profile-container">
+    <div class="profile-header">
+      <div class="profile-avatar" id="profile-avatar">👤</div>
+      <div class="profile-info">
+        <h2 id="profile-username">Загрузка...</h2>
+        <p id="profile-email" class="text-muted"></p>
+        <p id="profile-created" class="text-muted"></p>
+      </div>
+      <div class="profile-stats">
+        <div class="profile-stat">
+          <span class="stat-value" id="stat-balance">0₽</span>
+          <span class="stat-label">Баланс</span>
+        </div>
+        <div class="profile-stat">
+          <span class="stat-value" id="stat-inventory">0</span>
+          <span class="stat-label">Предметов</span>
+        </div>
+        <div class="profile-stat">
+          <span class="stat-value" id="stat-value">0₽</span>
+          <span class="stat-label">Стоимость</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="deposit-section">
+      <h3>Пополнить баланс</h3>
+      <div class="deposit-form">
+        <input type="number" id="deposit-amount" class="form-input" placeholder="Сумма в рублях" min="1" max="100000">
+        <button class="btn btn-primary" onclick="depositBalance()">Пополнить</button>
+      </div>
+      <div class="quick-amounts">
+        <button class="quick-btn" onclick="setDepositAmount(100)">100₽</button>
+        <button class="quick-btn" onclick="setDepositAmount(500)">500₽</button>
+        <button class="quick-btn" onclick="setDepositAmount(1000)">1000₽</button>
+        <button class="quick-btn" onclick="setDepositAmount(5000)">5000₽</button>
+      </div>
+    </div>
+
+    <div class="profile-tabs">
+      <button class="tab-btn active" onclick="switchTab('inventory')">Инвентарь</button>
+      <button class="tab-btn" onclick="switchTab('transactions')">История транзакций</button>
+    </div>
+
+    <div id="tab-inventory" class="tab-content active">
+      <div class="inventory-grid" id="inventory-grid">
+        <div class="loading">Загрузка инвентаря...</div>
+      </div>
+    </div>
+
+    <div id="tab-transactions" class="tab-content">
+      <div class="transactions-table-wrap">
+        <table class="transactions-table">
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Тип</th>
+              <th>Описание</th>
+              <th>Сумма</th>
+            </tr>
+          </thead>
+          <tbody id="transactions-body">
+            <tr><td colspan="4" class="loading">Загрузка...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">⚔️ CASE BATTLE</div>
+        <p class="footer-text">© 2024 Case Battle. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>
