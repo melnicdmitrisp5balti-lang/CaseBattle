@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Открыть кейс - Case Battle</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">⚔️ CASE BATTLE</a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Главная</a>
+        <a href="/profile.html" class="nav-link" id="nav-profile" style="display:none">Профиль</a>
+      </div>
+      <div class="nav-user" id="nav-user">
+        <div class="user-balance" id="user-balance" style="display:none">
+          <span class="balance-icon">💎</span>
+          <span id="balance-amount">0</span>₽
+        </div>
+        <span class="username" id="username-display" style="display:none"></span>
+        <a href="/login.html" class="btn btn-outline" id="btn-login">Войти</a>
+        <button class="btn btn-outline" id="btn-logout" style="display:none" onclick="logout()">Выйти</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container case-page">
+    <div class="case-header" id="case-header">
+      <div class="case-image-large" id="case-image-large"></div>
+      <div class="case-details">
+        <h1 id="case-name">Загрузка...</h1>
+        <p id="case-description" class="text-muted"></p>
+        <div class="case-price-display">
+          <span class="price-label">Цена открытия:</span>
+          <span class="case-price" id="case-price">0₽</span>
+        </div>
+        <button class="btn btn-open" id="btn-open-case" onclick="openCase()">
+          🎁 Открыть кейс
+        </button>
+      </div>
+    </div>
+
+    <div class="spin-section" id="spin-section" style="display:none">
+      <div class="spin-container">
+        <div class="spin-arrow"></div>
+        <div class="spin-reel-wrap">
+          <div class="spin-reel" id="spin-reel"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="items-section">
+      <h3 class="section-title">Предметы в кейсе</h3>
+      <div class="items-grid" id="items-grid">
+        <div class="loading">Загрузка...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Win Modal -->
+  <div class="modal-overlay" id="win-modal" style="display:none">
+    <div class="modal-card">
+      <div class="win-header">
+        <h2>🎉 Вы выиграли!</h2>
+      </div>
+      <div class="win-item" id="win-item-display"></div>
+      <div class="win-actions">
+        <button class="btn btn-primary" onclick="keepItem()">Оставить</button>
+        <button class="btn btn-gold" onclick="sellItem()">Продать</button>
+        <button class="btn btn-outline" onclick="openAgain()">Открыть снова</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/case.js"></script>
+</body>
+</html>
