@@ -22,7 +22,8 @@ app.use('/api/cases', apiLimiter, require('./routes/cases'));
 app.use('/api/user', apiLimiter, require('./routes/user'));
 
 // Fallback
-app.get('*', (req, res) => {
+const staticLimiter = rateLimit({ windowMs: 60 * 1000, max: 200, standardHeaders: true, legacyHeaders: false });
+app.get('*', staticLimiter, (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
